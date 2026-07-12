@@ -115,7 +115,7 @@ const Layout = ({ children }) => {
       <aside
         className={`fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col py-6 z-50 transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } overflow-y-auto`}
       >
         <div className="px-6 mb-10">
           <h1 className="font-headline-sm text-headline-sm font-bold text-primary">SupportPal</h1>
@@ -175,6 +175,14 @@ const Layout = ({ children }) => {
             <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs shrink-0">
               {getInitials(user.name)}
             </div>
+            <button
+              onClick={handleLogout}
+              className="lg:hidden p-2 text-error hover:bg-error-container/10 rounded-xl transition-colors cursor-pointer flex items-center justify-center shrink-0 ml-1"
+              title="Logout"
+              aria-label="Logout"
+            >
+              <span className="material-symbols-outlined text-[20px]">logout</span>
+            </button>
           </div>
         </header>
 

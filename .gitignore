@@ -1,17 +1,30 @@
 # Maven build artifacts
+backend/target/
 target/
+**/target/
 *.jar
 *.war
 *.ear
+*.class
+
+# Node modules & frontend build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
 
 # Environment variables & secrets
 .env
 .env.*
 !.env.example
 
-# Database dumps
+# Database dumps and backups
 *.dump
 *.sql
+*.backup
+supportpal.dump
 
 # OS/IDE files
 .DS_Store
@@ -22,7 +35,6 @@ target/
 *.njsproj
 *.sln
 *.sw?
-
-# Node modules
-node_modules/
-dist/
+*.iml
+Thumbs.db
+*.log
