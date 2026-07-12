@@ -54,7 +54,7 @@ const RegisterOrganization = () => {
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-on-primary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-      <div className="relative z-10 w-full max-w-md bg-white border border-outline-variant rounded-2xl shadow-xl p-8 transition-all">
+      <div className="relative z-10 w-full max-w-md bg-white border border-outline-variant rounded-2xl shadow-xl p-6 sm:p-8 transition-all">
         <div className="text-center mb-6">
           <h1 className="font-display-lg text-[32px] font-bold text-primary tracking-tight">SupportPal</h1>
           <p className="font-body-md text-on-surface-variant mt-2 font-medium">Create a new organization workspace</p>

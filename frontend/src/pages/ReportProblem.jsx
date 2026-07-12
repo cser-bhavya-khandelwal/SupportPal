@@ -38,14 +38,14 @@ const ReportProblem = () => {
   };
 
   return (
-    <div className="p-8 max-w-2xl mx-auto space-y-6">
+    <div className="p-4 md:p-8 max-w-2xl mx-auto space-y-6 max-w-full overflow-hidden">
       <div className="flex items-center gap-3">
-        <Link to="/user-dashboard" className="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-colors">
+        <Link to="/user-dashboard" className="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-colors shrink-0">
           <span className="material-symbols-outlined text-xl">arrow_back</span>
         </Link>
-        <div>
-          <h2 className="font-display-lg text-2xl font-bold text-on-surface">Report a New Problem</h2>
-          <p className="font-body-md text-sm text-on-surface-variant">Explain the issue so our staff can prepare tools and resolve it quickly.</p>
+        <div className="min-w-0">
+          <h2 className="text-xl sm:text-2xl font-bold text-on-surface truncate">Report a New Problem</h2>
+          <p className="text-xs sm:text-sm text-on-surface-variant truncate">Explain the issue so our staff can prepare tools and resolve it quickly.</p>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ const ReportProblem = () => {
         </div>
       )}
 
-      <div className="bg-white border border-outline-variant rounded-2xl shadow-sm p-6">
+      <div className="bg-white border border-outline-variant rounded-2xl shadow-sm p-4 sm:p-6">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1">
             <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider" htmlFor="title">
@@ -74,7 +74,7 @@ const ReportProblem = () => {
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider" htmlFor="category">
                 Category
@@ -139,16 +139,16 @@ const ReportProblem = () => {
             ></textarea>
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row justify-end gap-3 pt-2">
             <Link
               to="/user-dashboard"
-              className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors flex items-center justify-center cursor-pointer"
+              className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors flex items-center justify-center cursor-pointer w-full sm:w-auto order-2 sm:order-1"
             >
               Cancel
             </Link>
             <button
               type="submit"
-              className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center"
+              className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center w-full sm:w-auto order-1 sm:order-2"
               disabled={loading}
             >
               {loading ? 'Submitting...' : 'Submit Request'}

@@ -160,19 +160,19 @@ const People = () => {
   }
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 md:p-8 space-y-6 max-w-full overflow-hidden">
       {/* Page Header */}
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
-          <h2 className="font-display-lg text-display-lg text-on-surface">People</h2>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+          <h2 className="text-2xl sm:text-display-lg font-display-lg text-on-surface">People</h2>
+          <p className="text-sm sm:font-body-md text-body-md text-on-surface-variant mt-1">
             Manage staff members and resident user profiles for your organization.
           </p>
         </div>
         {!isCreating && !isEditing && (
           <button
             onClick={handleCreateOpen}
-            className="h-10 px-6 bg-primary text-white rounded-lg font-label-md text-label-md font-bold flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+            className="h-10 px-6 bg-primary text-white rounded-lg font-label-md text-label-md font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-sm cursor-pointer w-full sm:w-auto shrink-0"
           >
             <span className="material-symbols-outlined text-[20px]">person_add</span>
             Add Member
@@ -187,9 +187,9 @@ const People = () => {
       )}
 
       {/* Summary Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
         <div className="bg-white border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-6">
-          <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+          <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
             <span className="material-symbols-outlined text-[28px]">groups</span>
           </div>
           <div>
@@ -198,7 +198,7 @@ const People = () => {
           </div>
         </div>
         <div className="bg-white border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-6">
-          <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-700">
+          <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-700 shrink-0">
             <span className="material-symbols-outlined text-[28px]">sensors</span>
           </div>
           <div>
@@ -207,7 +207,7 @@ const People = () => {
           </div>
         </div>
         <div className="bg-white border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-6">
-          <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-700">
+          <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-700 shrink-0">
             <span className="material-symbols-outlined text-[28px]">person_off</span>
           </div>
           <div>
@@ -219,7 +219,7 @@ const People = () => {
 
       {/* Forms Area */}
       {isCreating && (
-        <div className="bg-white border border-outline-variant rounded-xl p-6 max-w-xl shadow-sm animate-slideUp">
+        <div className="bg-white border border-outline-variant rounded-xl p-4 sm:p-6 max-w-xl shadow-sm animate-slideUp">
           <h3 className="font-headline-sm text-on-surface font-semibold mb-4">Register New Member</h3>
           <form onSubmit={handleCreateSubmit} className="space-y-4">
             <div className="space-y-1">
@@ -276,10 +276,10 @@ const People = () => {
                 </span>
               </div>
             </div>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row justify-end gap-3 pt-2">
               <button
                 type="button"
-                className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors cursor-pointer"
+                className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors cursor-pointer w-full sm:w-auto order-2 sm:order-1"
                 onClick={handleCancel}
                 disabled={formLoading}
               >
@@ -287,7 +287,7 @@ const People = () => {
               </button>
               <button
                 type="submit"
-                className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center"
+                className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center w-full sm:w-auto order-1 sm:order-2"
                 disabled={formLoading}
               >
                 {formLoading ? 'Creating...' : 'Create Account'}
@@ -298,7 +298,7 @@ const People = () => {
       )}
 
       {isEditing && (
-        <div className="bg-white border border-outline-variant rounded-xl p-6 max-w-xl shadow-sm animate-slideUp">
+        <div className="bg-white border border-outline-variant rounded-xl p-4 sm:p-6 max-w-xl shadow-sm animate-slideUp">
           <h3 className="font-headline-sm text-on-surface font-semibold mb-4">Edit Member Details</h3>
           <form onSubmit={handleEditSubmit} className="space-y-4">
             <div className="space-y-1">
@@ -327,7 +327,7 @@ const People = () => {
               <input
                 type="checkbox"
                 id="enabled"
-                className="rounded text-primary focus:ring-primary"
+                className="rounded text-primary focus:ring-primary h-4 w-4"
                 checked={enabled}
                 onChange={(e) => setEnabled(e.target.checked)}
                 disabled={formLoading}
@@ -336,10 +336,10 @@ const People = () => {
                 Active Member (Can log in to platform)
               </label>
             </div>
-            <div className="flex justify-end gap-3">
+            <div className="flex flex-col sm:flex-row justify-end gap-3">
               <button
                 type="button"
-                className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors cursor-pointer"
+                className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-colors cursor-pointer w-full sm:w-auto order-2 sm:order-1"
                 onClick={handleCancel}
                 disabled={formLoading}
               >
@@ -347,7 +347,7 @@ const People = () => {
               </button>
               <button
                 type="submit"
-                className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center"
+                className="h-10 px-5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center w-full sm:w-auto order-1 sm:order-2"
                 disabled={formLoading}
               >
                 {formLoading ? 'Saving...' : 'Save Changes'}
@@ -359,7 +359,7 @@ const People = () => {
 
       {/* People List Table */}
       <section className="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-        <div className="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+        <div className="px-4 sm:px-6 py-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
           <h3 className="font-headline-sm text-on-surface font-semibold">Active Members</h3>
         </div>
 
@@ -369,88 +369,161 @@ const People = () => {
             <p className="font-medium">No members registered yet. Click "Add Member" to get started.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-surface-bright border-b border-outline-variant">
-                <tr>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">ID</th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Member Name</th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Email</th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant text-center font-bold">Role</th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Status</th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {people.map((member) => (
-                  <tr key={member.id} className="hover:bg-surface-container-low transition-colors duration-150">
-                    <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
+          <>
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-surface-bright border-b border-outline-variant">
+                  <tr>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">ID</th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Member Name</th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Email</th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant text-center font-bold">Role</th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant">Status</th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {people.map((member) => (
+                    <tr key={member.id} className="hover:bg-surface-container-low transition-colors duration-150">
+                      <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
+                        #USR-{member.id}
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm shrink-0">
+                            {getInitials(member.name)}
+                          </div>
+                          <div>
+                            <p className="font-body-md text-body-md font-semibold text-on-surface">{member.name}</p>
+                            <p className="text-[10px] text-on-surface-variant font-medium">Joined {new Date(member.createdAt).toLocaleDateString()}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant truncate max-w-[200px]">
+                        {member.email}
+                      </td>
+                      <td className="px-6 py-4 text-center">
+                        <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${
+                          member.role === 'STAFF' 
+                            ? 'bg-blue-50 text-blue-700 border-blue-200' 
+                            : 'bg-green-50 text-green-700 border-green-200'
+                        }`}>
+                          {member.role === 'STAFF' ? 'Staff' : 'User (Resident)'}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        {member.enabled ? (
+                          <span className="px-2 py-1 bg-green-100 text-green-700 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
+                            Active
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 bg-gray-100 text-gray-500 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
+                            Inactive
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-right">
+                        <div className="flex justify-end gap-2">
+                          <button
+                            className="p-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer flex items-center justify-center"
+                            onClick={() => handleEditOpen(member)}
+                            aria-label="Edit member"
+                          >
+                            <span className="material-symbols-outlined text-[20px]">edit</span>
+                          </button>
+                          {member.enabled ? (
+                            <button
+                              className="p-2 text-on-surface-variant hover:text-error transition-colors cursor-pointer flex items-center justify-center"
+                              onClick={() => handleDeactivate(member.id)}
+                              aria-label="Deactivate member"
+                            >
+                              <span className="material-symbols-outlined text-[20px]">person_off</span>
+                            </button>
+                          ) : (
+                            <button
+                              className="p-2 text-green-600 hover:text-green-800 transition-colors cursor-pointer flex items-center justify-center"
+                              onClick={() => handleActivate(member)}
+                              aria-label="Activate member"
+                            >
+                              <span className="material-symbols-outlined text-[20px]">person_check</span>
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Cards View */}
+            <div className="block md:hidden divide-y divide-outline-variant/30">
+              {people.map((member) => (
+                <div key={member.id} className="p-4 hover:bg-surface-container-low transition-colors space-y-3">
+                  <div className="flex justify-between items-start">
+                    <span className="font-body-md text-body-md text-on-surface-variant">
                       #USR-{member.id}
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">
-                          {getInitials(member.name)}
-                        </div>
-                        <div>
-                          <p className="font-body-md text-body-md font-semibold text-on-surface">{member.name}</p>
-                          <p className="text-[10px] text-on-surface-variant font-medium">Joined {new Date(member.createdAt).toLocaleDateString()}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
-                      {member.email}
-                    </td>
-                    <td className="px-6 py-4 text-center">
+                    </span>
+                    <div className="flex gap-2">
                       <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${
                         member.role === 'STAFF' 
                           ? 'bg-blue-50 text-blue-700 border-blue-200' 
                           : 'bg-green-50 text-green-700 border-green-200'
                       }`}>
-                        {member.role === 'STAFF' ? 'Staff' : 'User (Resident)'}
+                        {member.role === 'STAFF' ? 'Staff' : 'Resident'}
                       </span>
-                    </td>
-                    <td className="px-6 py-4">
                       {member.enabled ? (
-                        <span className="px-2 py-1 bg-green-100 text-green-700 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
+                        <span className="px-2 py-0.5 bg-green-100 text-green-700 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
                           Active
                         </span>
                       ) : (
-                        <span className="px-2 py-1 bg-gray-100 text-gray-500 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
+                        <span className="px-2 py-0.5 bg-gray-100 text-gray-500 font-label-sm text-[10px] rounded uppercase tracking-wide font-bold">
                           Inactive
                         </span>
                       )}
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          className="p-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                          onClick={() => handleEditOpen(member)}
-                        >
-                          <span className="material-symbols-outlined text-[20px]">edit</span>
-                        </button>
-                        {member.enabled ? (
-                          <button
-                            className="p-2 text-on-surface-variant hover:text-error transition-colors cursor-pointer"
-                            onClick={() => handleDeactivate(member.id)}
-                          >
-                            <span className="material-symbols-outlined text-[20px]">person_off</span>
-                          </button>
-                        ) : (
-                          <button
-                            className="p-2 text-green-600 hover:text-green-800 transition-colors cursor-pointer"
-                            onClick={() => handleActivate(member)}
-                          >
-                            <span className="material-symbols-outlined text-[20px]">person_check</span>
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm shrink-0">
+                      {getInitials(member.name)}
+                    </div>
+                    <div className="min-w-0 flex-grow">
+                      <p className="font-semibold text-on-surface text-sm truncate">{member.name}</p>
+                      <p className="text-xs text-on-surface-variant truncate">{member.email}</p>
+                      <p className="text-[10px] text-on-surface-variant font-medium">Joined {new Date(member.createdAt).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-2 pt-2 border-t border-outline-variant/30">
+                    <button
+                      className="px-3 py-1.5 border border-outline-variant rounded text-xs font-semibold hover:bg-surface-container-low text-on-surface-variant flex items-center gap-1 cursor-pointer"
+                      onClick={() => handleEditOpen(member)}
+                    >
+                      <span className="material-symbols-outlined text-[16px]">edit</span>
+                      <span>Edit</span>
+                    </button>
+                    {member.enabled ? (
+                      <button
+                        className="px-3 py-1.5 border border-error/20 bg-error-container/10 text-error rounded text-xs font-semibold hover:bg-error-container/20 flex items-center gap-1 cursor-pointer"
+                        onClick={() => handleDeactivate(member.id)}
+                      >
+                        <span className="material-symbols-outlined text-[16px]">person_off</span>
+                        <span>Deactivate</span>
+                      </button>
+                    ) : (
+                      <button
+                        className="px-3 py-1.5 border border-green-200 bg-green-50 text-green-700 rounded text-xs font-semibold hover:bg-green-100 flex items-center gap-1 cursor-pointer"
+                        onClick={() => handleActivate(member)}
+                      >
+                        <span className="material-symbols-outlined text-[16px]">person_check</span>
+                        <span>Activate</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </section>
     </div>

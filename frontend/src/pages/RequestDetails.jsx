@@ -187,15 +187,15 @@ const RequestDetails = () => {
   }
 
   return (
-    <div className="p-8 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-6 max-w-full overflow-hidden">
       {/* Back Nav */}
       <div className="flex items-center gap-3">
-        <Link to={getBackRoute()} className="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-colors">
+        <Link to={getBackRoute()} className="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-colors shrink-0">
           <span className="material-symbols-outlined text-xl">arrow_back</span>
         </Link>
-        <div>
-          <h2 className="font-display-lg text-2xl font-bold text-on-surface">Work Order Details</h2>
-          <p className="font-body-md text-sm text-on-surface-variant">Review and resolve operations ticket #{request.id}</p>
+        <div className="min-w-0">
+          <h2 className="text-xl sm:text-2xl font-bold text-on-surface truncate">Work Order Details</h2>
+          <p className="text-xs sm:text-sm text-on-surface-variant truncate">Review and resolve operations ticket #{request.id}</p>
         </div>
       </div>
 
@@ -208,12 +208,12 @@ const RequestDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Side: Ticket Metadata & Details */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white border border-outline-variant rounded-2xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-primary tracking-widest uppercase bg-surface-container-low px-3 py-1 rounded-md">
+          <div className="bg-white border border-outline-variant rounded-2xl p-4 sm:p-6 shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-bold text-primary tracking-widest uppercase bg-surface-container-low px-3 py-1 rounded-md shrink-0">
                 REQ-{request.id}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {getStatusBadge(request.status)}
                 {getPriorityBadge(request.priority)}
                 {request.overdue && <span className="px-3 py-1 rounded-full text-xs font-bold soft-badge-error">Overdue</span>}
@@ -221,7 +221,7 @@ const RequestDetails = () => {
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-xl font-bold text-on-surface leading-snug">{request.title}</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-on-surface leading-snug break-words">{request.title}</h2>
               <div className="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
                 <span className="material-symbols-outlined text-sm">category</span>
                 <span>Category: <strong className="text-on-surface">{request.category}</strong></span>
@@ -232,7 +232,7 @@ const RequestDetails = () => {
 
             <div className="space-y-2">
               <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Description</h4>
-              <p className="text-sm text-on-surface-variant leading-relaxed bg-surface-container-low/40 p-4 rounded-xl border border-outline-variant/30">
+              <p className="text-sm text-on-surface-variant leading-relaxed bg-surface-container-low/40 p-4 rounded-xl border border-outline-variant/30 break-words">
                 {request.description}
               </p>
             </div>
@@ -240,7 +240,7 @@ const RequestDetails = () => {
             <hr className="border-outline-variant/60" />
 
             {/* Dates Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
               <div className="space-y-1">
                 <h5 className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Reported Date</h5>
                 <p className="text-xs font-semibold text-on-surface">{formatDate(request.createdAt)}</p>
@@ -256,7 +256,7 @@ const RequestDetails = () => {
                 </p>
               </div>
               {request.overdue && (
-                <div className="space-y-1 col-span-2 sm:col-span-1">
+                <div className="space-y-1 col-span-1 sm:col-span-3">
                   <h5 className="text-[11px] font-bold text-error uppercase tracking-wider">Escalated Date</h5>
                   <p className="text-xs font-bold text-error">{formatDate(request.overdueAt)}</p>
                 </div>
@@ -270,7 +270,7 @@ const RequestDetails = () => {
               <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Repair Note & Resolution History</h4>
               {request.repairNote ? (
                 <div className="bg-green-50/50 border border-green-200/60 p-4 rounded-xl">
-                  <p className="text-sm text-green-800 leading-relaxed whitespace-pre-wrap">{request.repairNote}</p>
+                  <p className="text-sm text-green-800 leading-relaxed whitespace-pre-wrap break-words">{request.repairNote}</p>
                 </div>
               ) : (
                 <div className="bg-surface-container-low/30 border border-dashed border-outline-variant/80 p-6 rounded-xl text-center">

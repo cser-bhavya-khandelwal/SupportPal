@@ -107,26 +107,26 @@ const ManagerDashboard = () => {
   }
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 md:p-8 space-y-6 max-w-full overflow-hidden">
       {/* Page Header */}
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
-          <h2 className="font-display-lg text-display-lg text-on-surface">Maintenance Overview</h2>
-          <p className="font-body-lg text-body-lg text-on-surface-variant mt-1">
+          <h2 className="text-2xl sm:text-display-lg font-display-lg text-on-surface">Maintenance Overview</h2>
+          <p className="text-sm sm:text-body-lg font-body-lg text-on-surface-variant mt-1">
             Real-time status tracking for facility operations.
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3 w-full sm:w-auto">
           <Link
             to="/people"
-            className="h-10 px-5 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md font-semibold text-on-surface flex items-center gap-2"
+            className="h-10 px-4 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md font-semibold text-on-surface flex items-center gap-2 flex-grow sm:flex-grow-0 justify-center"
           >
             <span className="material-symbols-outlined text-sm">group</span>
             People
           </Link>
           <Link
             to="/policies"
-            className="h-10 px-5 bg-primary text-white rounded-lg hover:opacity-90 transition-opacity font-label-md text-label-md font-semibold flex items-center gap-2"
+            className="h-10 px-4 bg-primary text-white rounded-lg hover:opacity-90 transition-opacity font-label-md text-label-md font-semibold flex items-center gap-2 flex-grow sm:flex-grow-0 justify-center"
           >
             <span className="material-symbols-outlined text-sm">policy</span>
             Configure Policies
@@ -141,7 +141,7 @@ const ManagerDashboard = () => {
       )}
 
       {/* Metrics Row (Grid) */}
-      <div className="grid grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
         {/* Total */}
         <div className="bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
           <p className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Orders</p>
@@ -186,26 +186,26 @@ const ManagerDashboard = () => {
 
       {/* Bento Hero Section: Facility Analytics Hub */}
       <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-8 relative rounded-2xl overflow-hidden min-h-[320px] bg-primary-container flex items-center shadow-lg">
-          <div className="relative z-10 p-12 w-2/3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-white mb-6">
+        <div className="col-span-12 lg:col-span-8 relative rounded-2xl overflow-hidden min-h-[320px] bg-primary-container flex flex-col md:flex-row items-stretch shadow-lg">
+          <div className="relative z-10 p-6 sm:p-8 md:p-12 md:w-2/3 flex flex-col justify-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-white mb-6 self-start">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
               <span className="text-[10px] font-bold uppercase tracking-widest">Live Portal Hub</span>
             </div>
-            <h3 className="font-display-lg text-[40px] leading-tight text-white mb-4">Operations Console</h3>
-            <p className="text-white/80 font-body-lg mb-8 leading-relaxed">
+            <h3 className="text-3xl sm:text-[40px] leading-tight text-white mb-4">Operations Console</h3>
+            <p className="text-white/80 text-sm sm:text-body-lg mb-8 leading-relaxed">
               Monitor active work orders, staff assignments, and overdue status checks for your organization.
             </p>
             <div className="flex gap-4">
-              <Link to="/requests" className="px-6 py-3 bg-white text-primary rounded-lg font-bold text-sm hover:bg-opacity-90 transition-all">
+              <Link to="/requests" className="px-6 py-3 bg-white text-primary rounded-lg font-bold text-sm hover:bg-opacity-90 transition-all text-center">
                 View Work Orders
               </Link>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 top-0 w-1/3 p-6 flex flex-col justify-center">
+          <div className="relative md:absolute md:right-0 md:bottom-0 md:top-0 w-full md:w-1/3 p-6 flex flex-col justify-center bg-white/5 md:bg-transparent border-t border-white/10 md:border-t-0">
             <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-4">
               <div className="space-y-1">
                 <p className="text-white/60 text-[10px] uppercase font-bold tracking-widest">Completed Rate</p>
@@ -235,7 +235,7 @@ const ManagerDashboard = () => {
           </div>
         </div>
 
-        <div className="col-span-4 bg-white border border-outline-variant rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+        <div className="col-span-12 lg:col-span-4 bg-white border border-outline-variant rounded-2xl p-6 flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center justify-between mb-6">
               <h4 className="font-headline-sm text-on-surface">Issue Health by Category</h4>
@@ -244,15 +244,15 @@ const ManagerDashboard = () => {
             <div className="space-y-4">
               {categoryHealthData.map((data) => (
                 <div key={data.category} className="flex items-center justify-between py-2 border-b border-outline-variant/30 last:border-0">
-                  <div className="flex-1">
-                    <p className="text-sm font-bold text-on-surface text-xs">
+                  <div className="flex-1 min-w-0 pr-2">
+                    <p className="text-sm font-bold text-on-surface text-xs truncate">
                       {data.category}
                     </p>
-                    <p className="text-[11px] text-on-surface-variant">
+                    <p className="text-[11px] text-on-surface-variant truncate">
                       {data.activeCount} active • {data.overdueCount} overdue • {data.highPriorityCount} urgent
                     </p>
                   </div>
-                  <span className={`text-[10px] px-2.5 py-0.5 rounded-full border ${data.badgeColor}`}>
+                  <span className={`text-[10px] px-2.5 py-0.5 rounded-full border shrink-0 ${data.badgeColor}`}>
                     {data.status}
                   </span>
                 </div>
@@ -267,7 +267,7 @@ const ManagerDashboard = () => {
 
       {/* Main Table Section */}
       <section className="bg-white border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
-        <div className="px-8 py-5 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+        <div className="px-4 md:px-8 py-5 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
           <h3 className="font-headline-sm text-on-surface">Recent Requests</h3>
           <div className="flex items-center gap-4">
             <Link to="/requests" className="text-primary hover:underline text-xs font-bold flex items-center gap-1">
@@ -282,79 +282,124 @@ const ManagerDashboard = () => {
             <p className="font-medium">No maintenance requests found.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-surface-container-low border-b border-outline-variant">
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Request Details
-                  </th>
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Assigned Staff
-                  </th>
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Priority
-                  </th>
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Due Date
-                  </th>
-                  <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant/30">
-                {requests.slice(0, 5).map((req) => (
-                  <tr key={req.id} className="hover:bg-surface-container-low transition-colors group">
-                    <td className="px-8 py-5">
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-primary tracking-widest mb-1">
-                          REQ-{req.id}
-                        </span>
-                        <span className="font-body-md font-semibold text-on-surface">
-                          {req.title}
-                        </span>
-                        <span className="text-xs text-on-surface-variant flex items-center gap-1 mt-1 font-medium">
-                          <span className="material-symbols-outlined text-xs">location_on</span>
-                          {req.reportedBy ? req.reportedBy.name : 'Resident'} • Tenant ID {req.tenantId}
+          <>
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-surface-container-low border-b border-outline-variant">
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Request Details
+                    </th>
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Assigned Staff
+                    </th>
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Status
+                    </th>
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Priority
+                    </th>
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Due Date
+                    </th>
+                    <th className="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider"></th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant/30">
+                  {requests.slice(0, 5).map((req) => (
+                    <tr key={req.id} className="hover:bg-surface-container-low transition-colors group">
+                      <td className="px-8 py-5">
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-primary tracking-widest mb-1">
+                            REQ-{req.id}
+                          </span>
+                          <span className="font-body-md font-semibold text-on-surface">
+                            {req.title}
+                          </span>
+                          <span className="text-xs text-on-surface-variant flex items-center gap-1 mt-1 font-medium">
+                            <span className="material-symbols-outlined text-xs">location_on</span>
+                            {req.reportedBy ? req.reportedBy.name : 'Resident'} • Tenant ID {req.tenantId}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-8 py-5">
+                        {req.assignedTo ? (
+                          <div className="flex items-center gap-2">
+                            <div className="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface">
+                              {req.assignedTo.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                            </div>
+                            <span className="text-sm font-semibold text-on-surface">{req.assignedTo.name}</span>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-on-surface-variant italic">Unassigned</span>
+                        )}
+                      </td>
+                      <td className="px-8 py-5">
+                        {getStatusBadge(req.status)}
+                      </td>
+                      <td className="px-8 py-5">
+                        {getPriorityBadge(req.priority)}
+                      </td>
+                      <td className="px-8 py-5 text-sm text-on-surface-variant font-medium">
+                        {formatDate(req.dueAt)}
+                      </td>
+                      <td className="px-8 py-5 text-right">
+                        <Link
+                          to={`/requests/${req.id}`}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-high rounded text-on-surface-variant flex items-center justify-center inline-block"
+                        >
+                          <span className="material-symbols-outlined">chevron_right</span>
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Cards View */}
+            <div className="block md:hidden divide-y divide-outline-variant/30">
+              {requests.slice(0, 5).map((req) => (
+                <Link
+                  key={req.id}
+                  to={`/requests/${req.id}`}
+                  className="block p-4 hover:bg-surface-container-low transition-colors"
+                >
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="text-[10px] font-bold text-primary tracking-widest">
+                      REQ-{req.id}
+                    </span>
+                    <div className="flex gap-1.5">
+                      {getStatusBadge(req.status)}
+                      {getPriorityBadge(req.priority)}
+                    </div>
+                  </div>
+                  <h4 className="font-semibold text-on-surface text-sm mb-2 break-words">
+                    {req.title}
+                  </h4>
+                  <div className="space-y-2 text-xs text-on-surface-variant font-medium">
+                    <div className="flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-xs shrink-0">location_on</span>
+                      <span className="truncate">Reported by: {req.reportedBy ? req.reportedBy.name : 'Resident'} (Tenant ID {req.tenantId})</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="material-symbols-outlined text-xs shrink-0">person</span>
+                        <span className="truncate">
+                          Staff: {req.assignedTo ? req.assignedTo.name : 'Unassigned'}
                         </span>
                       </div>
-                    </td>
-                    <td className="px-8 py-5">
-                      {req.assignedTo ? (
-                        <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface">
-                            {req.assignedTo.name.split(' ').map(n => n[0]).join('').toUpperCase()}
-                          </div>
-                          <span className="text-sm font-semibold text-on-surface">{req.assignedTo.name}</span>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-on-surface-variant italic">Unassigned</span>
-                      )}
-                    </td>
-                    <td className="px-8 py-5">
-                      {getStatusBadge(req.status)}
-                    </td>
-                    <td className="px-8 py-5">
-                      {getPriorityBadge(req.priority)}
-                    </td>
-                    <td className="px-8 py-5 text-sm text-on-surface-variant font-medium">
-                      {formatDate(req.dueAt)}
-                    </td>
-                    <td className="px-8 py-5 text-right">
-                      <Link
-                        to={`/requests/${req.id}`}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-high rounded text-on-surface-variant flex items-center justify-center inline-block"
-                      >
-                        <span className="material-symbols-outlined">chevron_right</span>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span className="material-symbols-outlined text-xs shrink-0">calendar_today</span>
+                        <span>Due: {formatDate(req.dueAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </>
         )}
       </section>
 

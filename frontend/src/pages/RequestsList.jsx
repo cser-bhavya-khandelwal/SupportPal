@@ -148,12 +148,12 @@ const RequestsList = () => {
   }
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 md:p-8 space-y-6 max-w-full overflow-hidden">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="font-display-lg text-display-lg text-on-surface">Maintenance Requests</h2>
-          <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          <h2 className="text-2xl sm:text-display-lg font-display-lg text-on-surface">Maintenance Requests</h2>
+          <p className="text-sm sm:font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
             {user.role === 'MANAGER'
               ? 'Comprehensive facility management hub. Log, monitor, and resolve operational tickets in real-time.'
               : user.role === 'STAFF'
@@ -164,7 +164,7 @@ const RequestsList = () => {
         {user.role === 'USER' && (
           <Link
             to="/report-problem"
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-white font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all font-semibold"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all font-semibold w-full sm:w-auto shrink-0"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             New Request
@@ -180,8 +180,8 @@ const RequestsList = () => {
 
       {/* Filters Section */}
       <section className="mb-6">
-        <div className="glass-card rounded-xl p-4 flex flex-wrap items-center gap-6">
-          <div className="flex-grow min-w-[280px] relative">
+        <div className="glass-card rounded-xl p-4 flex flex-col md:flex-row items-stretch md:items-center gap-4">
+          <div className="flex-grow relative">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
               search
             </span>
@@ -193,10 +193,10 @@ const RequestsList = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-4 flex-wrap">
-            <div className="relative">
+          <div className="flex flex-col sm:flex-row items-stretch gap-3 shrink-0">
+            <div className="relative flex-grow">
               <select
-                className="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
               >
@@ -211,9 +211,9 @@ const RequestsList = () => {
                 expand_more
               </span>
             </div>
-            <div className="relative">
+            <div className="relative flex-grow">
               <select
-                className="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -227,9 +227,9 @@ const RequestsList = () => {
                 expand_more
               </span>
             </div>
-            <div className="relative">
+            <div className="relative flex-grow">
               <select
-                className="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary/10 focus:border-primary focus:outline-none cursor-pointer"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
               >
@@ -248,7 +248,7 @@ const RequestsList = () => {
 
       {/* Maintenance Table */}
       <section className="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-        <div className="px-6 py-4 bg-surface-container-low border-b border-outline-variant">
+        <div className="px-4 sm:px-6 py-4 bg-surface-container-low border-b border-outline-variant">
           <h3 className="font-headline-sm text-on-surface font-semibold">
             Query Results ({filteredRequests.length})
           </h3>
@@ -260,77 +260,120 @@ const RequestsList = () => {
             <p className="font-medium">No maintenance requests match your filters.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Request ID
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                    Issue & Location
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
-                    Category
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
-                    Status
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
-                    Priority
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
-                    Due Date
-                  </th>
-                  <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant/30">
-                {filteredRequests.map((req) => (
-                  <tr key={req.id} className="hover:bg-surface-container-low transition-colors group">
-                    <td className="px-6 py-5 font-body-md text-body-md text-primary font-semibold">
+          <>
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Request ID
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      Issue & Location
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                      Category
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                      Status
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                      Priority
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                      Due Date
+                    </th>
+                    <th className="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant/30">
+                  {filteredRequests.map((req) => (
+                    <tr key={req.id} className="hover:bg-surface-container-low transition-colors group">
+                      <td className="px-6 py-5 font-body-md text-body-md text-primary font-semibold">
+                        #REQ-{req.id}
+                      </td>
+                      <td className="px-6 py-5">
+                        <div className="flex flex-col">
+                          <span className="font-body-md text-body-md text-on-surface font-semibold">
+                            {req.title}
+                          </span>
+                          <span className="font-label-sm text-[11px] text-on-surface-variant mt-0.5">
+                            Reported by {req.reportedBy ? req.reportedBy.name : 'Resident'} • Org ID {req.tenantId}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-5 text-center">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-sm font-label-sm text-xs font-bold ${getCategoryColor(req.category)}`}>
+                          {req.category}
+                        </span>
+                      </td>
+                      <td className="px-6 py-5 text-center">
+                        {getStatusBadge(req.status)}
+                      </td>
+                      <td className="px-6 py-5 text-center">
+                        <div className="flex justify-center">{getPriorityBadge(req.priority)}</div>
+                      </td>
+                      <td className="px-6 py-5 text-center text-sm font-medium text-on-surface-variant">
+                        {formatDate(req.dueAt)}
+                      </td>
+                      <td className="px-6 py-5 text-right">
+                        <Link
+                          to={`/requests/${req.id}`}
+                          className="inline-flex items-center gap-1 px-4 py-2 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low font-label-md text-xs font-semibold text-on-surface transition-all active:scale-[0.98]"
+                        >
+                          {user.role === 'USER' ? 'View' : 'Manage'}
+                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Cards View */}
+            <div className="block md:hidden divide-y divide-outline-variant/30">
+              {filteredRequests.map((req) => (
+                <div key={req.id} className="p-4 hover:bg-surface-container-low transition-colors space-y-3">
+                  <div className="flex justify-between items-start">
+                    <span className="font-body-md text-body-md text-primary font-semibold">
                       #REQ-{req.id}
-                    </td>
-                    <td className="px-6 py-5">
-                      <div className="flex flex-col">
-                        <span className="font-body-md text-body-md text-on-surface font-semibold">
-                          {req.title}
-                        </span>
-                        <span className="font-label-sm text-[11px] text-on-surface-variant mt-0.5">
-                          Reported by {req.reportedBy ? req.reportedBy.name : 'Resident'} • Org ID {req.tenantId}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-5 text-center">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-sm font-label-sm text-xs font-bold ${getCategoryColor(req.category)}`}>
+                    </span>
+                    <div className="flex gap-1.5 flex-wrap justify-end">
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-sm font-label-sm text-[10px] font-bold ${getCategoryColor(req.category)}`}>
                         {req.category}
                       </span>
-                    </td>
-                    <td className="px-6 py-5 text-center">
                       {getStatusBadge(req.status)}
-                    </td>
-                    <td className="px-6 py-5 text-center">
-                      <div className="flex justify-center">{getPriorityBadge(req.priority)}</div>
-                    </td>
-                    <td className="px-6 py-5 text-center text-sm font-medium text-on-surface-variant">
-                      {formatDate(req.dueAt)}
-                    </td>
-                    <td className="px-6 py-5 text-right">
-                      <Link
-                        to={`/requests/${req.id}`}
-                        className="inline-flex items-center gap-1 px-4 py-2 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low font-label-md text-xs font-semibold text-on-surface transition-all active:scale-[0.98]"
-                      >
-                        {user.role === 'USER' ? 'View' : 'Manage'}
-                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </div>
+                  <h4 className="font-semibold text-on-surface text-sm break-words">
+                    {req.title}
+                  </h4>
+                  <p className="text-xs text-on-surface-variant">
+                    Reported by {req.reportedBy ? req.reportedBy.name : 'Resident'} • Org ID {req.tenantId}
+                  </p>
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="shrink-0">{getPriorityBadge(req.priority)}</div>
+                    <div className="text-xs text-on-surface-variant font-medium">
+                      Due: {formatDate(req.dueAt)}
+                    </div>
+                  </div>
+                  <div className="pt-2">
+                    <Link
+                      to={`/requests/${req.id}`}
+                      className="w-full h-10 border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface rounded-lg font-label-md text-xs font-semibold flex items-center justify-center gap-1 transition-all active:scale-[0.98]"
+                    >
+                      <span>{user.role === 'USER' ? 'View Details' : 'Manage Request'}</span>
+                      <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </section>
 
@@ -378,7 +421,7 @@ const RequestsList = () => {
               {requestsDueToday.length > 0 ? (
                 requestsDueToday.slice(0, 2).map((req) => (
                   <div key={req.id} className="flex items-center justify-between gap-3 text-xs">
-                    <span className="font-semibold text-on-surface truncate max-w-[150px]">
+                    <span className="font-semibold text-on-surface truncate max-w-[120px] sm:max-w-[150px]">
                       {req.title}
                     </span>
                     <span className="text-on-surface-variant text-[10px] whitespace-nowrap bg-surface-container-low px-1.5 py-0.5 rounded border border-outline-variant/30">
